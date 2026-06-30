@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VT Barbershop | Santa Cruz, Rio de Janeiro</title>
+  <meta name="description" content="VT Barbershop em Santa Cruz, Rio de Janeiro. Cortes modernos, atendimento premium e planos de assinatura mensal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cb7a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --black: #070707;
+      --near-black: #0e0e0e;
+      --card-bg: #131313;
+      --surface: #1a1a1a;
+      --white: #f5f0e8;
+      --white-pure: #ffffff;
+      --muted: #7a7570;
+      --muted-light: #a09890;
+      --text: #e8e0d4;
+      --radius: 4px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── LAYOUT ── */
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,240,232,0.2);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0;
+      transition: all 0.4s var(--ease);
+    }
+    .topbar.scrolled {
+      background: rgba(7,7,7,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--muted-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease);
+    }
+    .nav-menu a:hover { color: var(--white); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 8rem 0 5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(7,7,7,0.98) 45%, rgba(7,7,7,0.4) 100%),
+                  linear-gradient(to top, rgba(7,7,7,0.9) 0%, transparent 50%);
+    }
+    /* Animated grain */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      animation: grain 0.5s steps(2) infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes grain {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, -3%); }
+      50% { transform: translate(3%, 2%); }
+      75% { transform: translate(-1%, 4%); }
+      100% { transform: translate(2%, -1%); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted-light);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+
+    /* Floating stats bar */
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      max-width: 480px;
+    }
+    .stat-item {
+      flex: 1;
+      padding: 1.1rem 1.4rem;
+      border-right: 1px solid rgba(201,168,76,0.12);
+      background: rgba(201,168,76,0.04);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.45;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .scroll-hint svg { width: 18px; height: 18px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* ── SECTION BASE ── */
+    .section { padding: 7rem 0; }
+    .section-header { margin-bottom: 4rem; }
+    .section-header h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white); margin-bottom: 1rem; }
+    .section-header p { color: var(--muted-light); max-width: 520px; font-size: 1rem; }
+
+    /* ── SOBRE ── */
+    .about-section { background: var(--near-black); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+    /* Gold accent corner */
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: -14px;
+      width: 60%; height: 60%;
+      border-top: 1px solid var(--gold);
+      border-left: 1px solid var(--gold);
+      border-radius: var(--radius) 0 0 0;
+      opacity: 0.5;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -14px; right: -14px;
+      width: 40%; height: 40%;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+      border-radius: 0 0 var(--radius) 0;
+      opacity: 0.5;
+    }
+    .about-content h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: 1.5rem; }
+    .about-content p { color: var(--muted-light); margin-bottom: 1.25rem; font-size: 0.97rem; line-height: 1.8; }
+
+    .info-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 2.5rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .info-item {
+      padding: 1.25rem;
+      border-right: 1px solid rgba(201,168,76,0.1);
+    }
+    .info-item:last-child { border-right: none; }
+    .info-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+    .info-item span { font-size: 0.82rem; color: var(--muted-light); }
+
+    /* ── GALERIA ── */
+    .gallery-section { background: var(--black); }
+    .masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .masonry-item {
+      overflow: hidden;
+      border-radius: var(--radius);
+      position: relative;
+    }
+    .masonry-item:first-child { grid-row: span 2; }
+    .masonry-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+      display: block;
+    }
+    .masonry-item:first-child img { min-height: 500px; }
+    .masonry-item:not(:first-child) img { height: 240px; }
+    .masonry-item:hover img { transform: scale(1.06); }
+
+    /* Overlay on gallery */
+    .masonry-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ── VIDEO ── */
+    .video-section { background: var(--near-black); }
+    .video-wrapper {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .video-wrapper video { width: 100%; display: block; }
+    /* Gold corner accents */
+    .video-corner {
+      position: absolute;
+      width: 24px; height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      z-index: 2;
+    }
+    .video-corner.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+    .video-corner.tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+    .video-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+    .video-corner.br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+    /* ── PLANOS ── */
+    .plans-section { background: var(--black); }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .plan-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s var(--ease);
+    }
+    .plan-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+    }
+    .plan-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #161310, #131313);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .plan-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .plan-tagline {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+    .plan-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.88rem;
+      color: var(--muted-light);
+      line-height: 1.5;
+    }
+    .plan-features li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+    }
+    .plan-cta {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.3s var(--ease);
+    }
+    .plan-cta-primary {
+      background: var(--gold);
+      color: #000;
+    }
+    .plan-cta-primary:hover {
+      background: var(--gold-light);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+    }
+    .plan-cta-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .plan-cta-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .plan-label {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .plan-currency {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted-light);
+    }
+    .plan-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .plan-period {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-left: 0.1rem;
+    }
+    .plan-perks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .perk-item {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,0.1);
+    }
+    .perk-item:last-child { border-right: none; }
+    .perk-icon { font-size: 1.4rem; margin-bottom: 0.5rem; display: block; }
+    .perk-title {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .perk-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      position: relative;
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .cta-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.18;
+      filter: grayscale(30%);
+    }
+    .cta-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(7,7,7,0.7) 0%, rgba(7,7,7,0.95) 100%);
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cta-inner h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .cta-inner h2 em { font-style: italic; color: var(--gold); }
+    .cta-inner p { color: var(--muted-light); margin-bottom: 2.5rem; font-size: 1rem; }
+
+    /* Decorative ring */
+    .cta-ring {
+      position: absolute;
+      inset: -100px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      animation: pulse-ring 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .cta-ring:nth-child(2) {
+      inset: -60px;
+      animation-delay: 1.5s;
+      border-color: rgba(201,168,76,0.05);
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #050505;
+      padding: 5rem 0 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3.5rem;
+    }
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col p {
+      font-size: 0.88rem;
+      color: var(--muted-light);
+      margin-bottom: 0.6rem;
+    }
+    .footer-col p strong { color: var(--text); font-weight: 500; }
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 200;
+      width: 54px; height: 54px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+      animation: wa-pop 0.5s 1.5s var(--ease) both;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    }
+    @keyframes wa-pop {
+      from { opacity: 0; transform: scale(0.4); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .nav-menu, .nav > .btn { display: none; }
+      .nav { justify-content: center; }
+      .about-grid, .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .masonry { grid-template-columns: 1fr 1fr; }
+      .masonry-item:first-child { grid-column: span 2; grid-row: span 1; }
+      .masonry-item:first-child img { min-height: 260px; }
+      .hero-stats { flex-wrap: wrap; }
+      .info-trio { grid-template-columns: 1fr; }
+      .info-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+      .info-item:last-child { border-bottom: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+      .hero-bg::before, .scroll-hint, .cta-ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <img src="img/logo.jpeg" alt="Logo VT Barbershop" class="brand-logo" />
+        <span class="brand-name">VT Barbershop</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#video">Vídeo</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-gold" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20agendar%20meu%20corte%20na%20VT%20Barbershop" target="_blank" rel="noopener noreferrer">
+        Agendar
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg">
+        <img src="img/logo.jpeg" alt="" aria-hidden="true" />
+      </div>
+
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow reveal">Barbearia premium · Santa Cruz, RJ</span>
+
+          <h1 class="reveal reveal-delay-1">
+            Seu visual,<br/>
+            sua <em>identidade</em>
+          </h1>
+
+          <p class="hero-desc reveal reveal-delay-2">
+            Na VT Barbershop, cada corte é pensado para você. Ambiente profissional, atendimento personalizado e resultado que fala por si.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-3">
+            <a class="btn btn-gold" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20agendar%20meu%20corte" target="_blank" rel="noopener noreferrer">
+              Agendar pelo WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#planos">Ver planos</a>
+          </div>
+
+          <div class="hero-stats reveal reveal-delay-4">
+            <div class="stat-item">
+              <span class="stat-number">+500</span>
+              <span class="stat-label">Clientes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">Seg–Sab</span>
+              <span class="stat-label">09h – 20h</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">Dom</span>
+              <span class="stat-label">09h – 13h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Rolar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- SOBRE -->
+    <section class="section about-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-img-wrap reveal-left">
+          <img src="img/corte.jpeg" alt="Interior da VT Barbershop" />
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow reveal">Sobre a barbearia</span>
+          <h2 class="reveal reveal-delay-1">
+            Um espaço criado para o homem que se cuida
+          </h2>
+          <p class="reveal reveal-delay-2">
+            A VT Barbershop nasceu com uma missão clara: oferecer muito mais do que um corte. Aqui você encontra ambiente, estilo e um atendimento pensado nos mínimos detalhes.
+          </p>
+          <p class="reveal reveal-delay-2">
+            Ambiente minimalista, profissionais dedicados e um espaço que respeita o seu tempo. Nossa missão é elevar sua autoestima a cada visita.
+          </p>
+
+          <div class="info-trio reveal reveal-delay-3">
+            <div class="info-item">
+              <strong>Localização</strong>
+              <span>Santa Cruz, Rio de Janeiro</span>
+            </div>
+            <div class="info-item">
+              <strong>Seg a Sab</strong>
+              <span>09:00 – 20:00</span>
+            </div>
+            <div class="info-item">
+              <strong>Domingo</strong>
+              <span>09:00 – 13:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- GALERIA -->
+    <section class="section gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Galeria</span>
+          <h2>Nossa estrutura</h2>
+          <p>Ambiente cuidado para proporcionar a melhor experiência.</p>
+        </div>
+
+        <div class="masonry">
+          <div class="masonry-item reveal-left">
+            <img src="img/ambiente-2.jpeg" alt="Fachada principal da VT Barbershop" />
+          </div>
+          <div class="masonry-item reveal reveal-delay-1">
+            <img src="img/ambiente.jpeg" alt="Área externa da VT Barbershop" />
+          </div>
+          <div class="masonry-item reveal reveal-delay-2">
+            <img src="img/jv.jpeg" alt="Barbeiro em atendimento" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- VIDEO -->
+    <section class="section video-section" id="video">
+      <div class="container">
+        <div class="section-header reveal" style="text-align:center; max-width: 560px; margin: 0 auto 3.5rem;">
+          <span class="eyebrow">Vídeo</span>
+          <h2>Veja nossa barbearia</h2>
+          <p>A experiência começa aqui, antes mesmo da sua visita.</p>
+        </div>
+
+        <div class="video-wrapper reveal">
+          <div class="video-corner tl"></div>
+          <div class="video-corner tr"></div>
+          <div class="video-corner bl"></div>
+          <div class="video-corner br"></div>
+          <video controls playsinline preload="metadata" poster="img/thumb2.jpg">
+            <source src="img/IMG_0722.MOV" type="video/mp4" />
+            Seu navegador não suporta vídeo em HTML5.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- PLANOS -->
+    <section class="section plans-section" id="planos">
+      <div class="container">
+        <div class="section-header reveal" style="text-align:center; max-width: 560px; margin: 0 auto 4rem;">
+          <span class="eyebrow">Assinatura mensal</span>
+          <h2>Planos para quem valoriza constância</h2>
+          <p>Praticidade, fidelização e economia com nossos planos mensais.</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- PLANO 1 -->
+          <div class="plan-card reveal reveal-delay-1">
+            <span class="plan-label">Plano 1</span>
+            <div class="plan-price-row">
+              <span class="plan-currency">R$</span>
+              <span class="plan-price">79<small style="font-size:1.8rem">,99</small></span>
+              <span class="plan-period">/mês</span>
+            </div>
+            <p class="plan-tagline">Corte sempre no ponto</p>
+            <ul class="plan-features">
+              <li>Cortes ilimitados</li>
+              <li>10% de desconto em produtos e serviços extra</li>
+            </ul>
+            <a class="plan-cta plan-cta-secondary" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20saber%20mais%20sobre%20o%20Plano%201%20-%20R%2479%2C99" target="_blank" rel="noopener noreferrer">
+              Tenho interesse
+            </a>
+          </div>
+
+          <!-- PLANO 2 (destaque) -->
+          <div class="plan-card featured reveal reveal-delay-2">
+            <div class="plan-badge">Mais procurado</div>
+            <span class="plan-label">Plano 2</span>
+            <div class="plan-price-row">
+              <span class="plan-currency">R$</span>
+              <span class="plan-price">74<small style="font-size:1.8rem">,99</small></span>
+              <span class="plan-period">/mês</span>
+            </div>
+            <p class="plan-tagline">Barba sempre impecável</p>
+            <ul class="plan-features">
+              <li>Barba ilimitada</li>
+              <li>10% de desconto em produtos e serviços extra</li>
+            </ul>
+            <a class="plan-cta plan-cta-primary" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20saber%20mais%20sobre%20o%20Plano%202%20-%20R%2474%2C99" target="_blank" rel="noopener noreferrer">
+              Quero este plano
+            </a>
+          </div>
+
+          <!-- PLANO 3 -->
+          <div class="plan-card reveal reveal-delay-3">
+            <span class="plan-label">Plano 3</span>
+            <div class="plan-price-row">
+              <span class="plan-currency">R$</span>
+              <span class="plan-price">149<small style="font-size:1.8rem">,99</small></span>
+              <span class="plan-period">/mês</span>
+            </div>
+            <p class="plan-tagline">O combo completo</p>
+            <ul class="plan-features">
+              <li>Corte ilimitado</li>
+              <li>Barba ilimitada</li>
+              <li>10% de desconto em produtos e serviços extra</li>
+            </ul>
+            <a class="plan-cta plan-cta-secondary" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20saber%20mais%20sobre%20o%20Plano%203%20-%20R%24149%2C99" target="_blank" rel="noopener noreferrer">
+              Solicitar detalhes
+            </a>
+          </div>
+        </div>
+
+        <!-- PERKS BAR -->
+        <div class="plan-perks reveal">
+          <div class="perk-item">
+            <span class="perk-icon">🗓</span>
+            <span class="perk-title">Flexibilidade</span>
+            <span class="perk-sub">Para o seu dia a dia</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">✂️</span>
+            <span class="perk-title">Cuidado</span>
+            <span class="perk-sub">Sem limites</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">🏷</span>
+            <span class="perk-title">Descontos</span>
+            <span class="perk-sub">Exclusivos</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">⭐</span>
+            <span class="perk-title">Atendimento</span>
+            <span class="perk-sub">Prioritário</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- CTA FINAL -->
+    <section class="section cta-section" id="contato">
+      <div class="cta-bg">
+        <img src="img/logo.jpeg" alt="" aria-hidden="true" />
+      </div>
+      <div class="container" style="position: relative;">
+        <div class="cta-ring"></div>
+        <div class="cta-ring"></div>
+        
+        <div class="cta-inner reveal">
+          <span class="eyebrow">Agende sua visita</span>
+          <h2>Pronto para elevar seu <em>estilo</em>?</h2>
+          <p>Garanta o seu horário com nossos profissionais e experimente o padrão VT Barbershop.</p>
+          <a class="btn btn-gold" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20agendar%20meu%20corte" target="_blank" rel="noopener noreferrer">
+            Agendar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-row">
+            <img src="img/logo.jpeg" alt="VT Barbershop Logo" class="footer-logo" />
+            <span class="footer-brand-name">VT Barbershop</span>
+          </div>
+          <p class="footer-desc">Seu visual, sua identidade. Uma barbearia premium focada em oferecer o melhor atendimento e cortes modernos na Zona Oeste do Rio de Janeiro.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Funcionamento</h4>
+          <p><strong>Segunda a Sábado:</strong> 09h às 20h</p>
+          <p><strong>Domingo:</strong> 09h às 13h</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Endereço</h4>
+          <p>Santa Cruz, Rio de Janeiro - RJ</p>
+          <p>Próximo aos principais acessos do bairro.</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 VT Barbershop. Todos os direitos reservados.</p>
+        
+        <!-- Créditos DVF Tech -->
+        <p style="display: flex; align-items: center; gap: 0.5rem;">
+          Desenvolvido por: 
+          <a href="https://instagram.com/dvf.tech" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='var(--gold-light)'" onmouseout="this.style.color='var(--gold)'">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            DVF Tech
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="wa-float" href="https://wa.me/5521988030560?text=Ola%2C%20quero%20agendar%20meu%20corte" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 448 512">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+  </a>
+
+  <!-- SCRIPT PARA EFEITOS DE SCROLL -->
+  <script>
+    // Mudar background do topo ao rolar a página
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        topbar.classList.add('scrolled');
+      } else {
+        topbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animações simples de entrada (Reveal) baseadas no Scroll
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const initReveal = () => {
+      reveals.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 100;
+
+        if (elementTop < windowHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', initReveal);
+    window.addEventListener('load', initReveal);
+  </script>
+</body>
+</html>
